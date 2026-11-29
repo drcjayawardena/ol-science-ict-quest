@@ -263,7 +263,7 @@ function start(ids,mode,title,mins,perms,paper){if(!ids.length)return;
     perms:perms||ids.map(()=>shuffle([0,1,2,3])),end:mins?Date.now()+mins*60000:0,t0:Date.now()};
   location.hash==='#quiz'?drawQ():location.hash='quiz'}
 function startPaper(k){const p=D.papers[k];start(p.p1.map(x=>x[0]),'e',L('ආදර්ශ පත්‍රය '+(k+1)+' · I පත්‍රය','Model paper '+(k+1)+' · Paper I'),p.t1,p.p1.map(x=>x[1]),k)}
-function qimg(i){const m=Q(i)[5];if(!m)return'';return `<figure class="qimg"><img src="${m[0]}" alt="" loading="lazy"><figcaption>${L('ඡායාරූපය','Photo')}: <a href="${m[2]}" target="_blank" rel="noopener">${esc(m[1])}</a></figcaption></figure>`}
+function qimg(i){const m=Q(i)[5];if(!m)return'';const s=m[0].startsWith('G:')?GIMG[m[0].slice(2)]:m[0];return `<figure class="qimg"><img src="${s}" alt="" loading="lazy"><figcaption>${L('ඡායාරූපය','Photo')}: ${m[2]?`<a href="${m[2]}" target="_blank" rel="noopener">${esc(m[1])}</a>`:esc(m[1])}</figcaption></figure>`}
 function fmt(ms){ms=Math.max(0,ms);const s=Math.round(ms/1000);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function drawQ(){const R=RUN,k=R.cur,i=R.ids[k],q=qL(i),perm=R.perms[k],ex=R.mode==='e';
   const a=R.ans[k],done=a!=null&&!ex,corr=perm.indexOf(Q(i)[1]);
