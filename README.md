@@ -7,3 +7,5 @@ Study pages for G.C.E. O/L Science and ICT (English-medium, bilingual සිං�
 - ICT guide (topic analysis, forecast, lessons, MCQs, past questions): https://drcjayawardena.github.io/ol-science-ict-quest/ict/
 
 Prepared for home practice. Not official examination material.
+
+Artwork photos in img/ are from Wikimedia Commons (public domain or Creative Commons); each question shows its photographer/licence and links to the source page.
